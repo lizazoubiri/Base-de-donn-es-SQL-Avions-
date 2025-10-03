@@ -1,0 +1,617 @@
+
+
+REM  Chargement de la table PILOTES (NumPil,NomPil,NaisPil,VillePil)
+REM  _____________________________________________________
+
+
+INSERT INTO Pilotes VALUES(2000,'LAPLACE',NULL,'TOULON');
+
+INSERT INTO Pilotes VALUES(2020,'LAPALICE', NULL ,'MARSEILLE');
+
+INSERT INTO Pilotes VALUES(2777,'LAROUSSE',1983,'TOULOUSE');
+
+INSERT INTO Pilotes VALUES(2890,'LATOUR',1978,'MONTPELLIER');
+
+INSERT INTO Pilotes VALUES(3000,'DELAROCHE',1980,'NICE');
+
+INSERT INTO Pilotes VALUES(3044,'DELAVIGNE',1990,'NICE');
+
+INSERT INTO Pilotes VALUES(3687,'DELALANDE',1986,'NICE');
+
+INSERT INTO Pilotes VALUES(3321,'DELACROIX',1977,'PARIS');
+
+INSERT INTO Pilotes VALUES(4000, 'DUPARC',1975,'NICE');
+
+INSERT INTO Pilotes VALUES(4010,'DUPRE',NULL,'PARIS');
+
+INSERT INTO Pilotes VALUES(4020,'DUVAL',1964,'MARSEILLE');
+
+INSERT INTO Pilotes VALUES(4030,'DUPONT',1963,NULL);
+
+INSERT INTO Pilotes VALUES(4040,'DUPUIS',1980,'NANTES');
+
+INSERT INTO Pilotes VALUES(4050,'DUMAS',1989,'MARSEILLE');
+
+INSERT INTO Pilotes VALUES(4060,'DUBOIS',NULL,NULL);
+
+INSERT INTO Pilotes VALUES(4070,'DUCHEMIN',1985,'MARSEILLE');
+
+INSERT INTO Pilotes VALUES(4080,'DURAND',1970,'BEYROUTH');
+
+INSERT INTO Pilotes VALUES(4090,'DUCLOS',1960,'TOULOUSE');
+
+INSERT INTO Pilotes VALUES(4111,'DUJARDIN',1960,'COLMAR');
+
+INSERT INTO Pilotes VALUES(5050,'LEBLANC',1980,'MARSEILLE');
+
+INSERT INTO Pilotes VALUES(5060,'LEDRU',NULL,'NICE');
+
+INSERT INTO Pilotes VALUES(5070,'LEGRAND',1965,'TOULON');
+
+INSERT INTO Pilotes VALUES(5080,'LEROY',1990,NULL);
+
+INSERT INTO Pilotes VALUES(5090,'LEBON',1958,'LYON');
+
+INSERT INTO Pilotes VALUES(5456,'LEJOLI',1969,'MARSEILLE');
+
+
+
+REM  Chargement de la table AVIONS (NumAv,NomAv,CapAv,VilleAv) 
+REM  _______________________________________________
+
+INSERT INTO Avions VALUES(720,'BOEING 727',150,'MARSEILLE');
+
+INSERT INTO Avions VALUES(250,'BOEING 747',500,'PARIS');
+
+INSERT INTO Avions VALUES(269,'BOEING 737',NULL,'PARIS');
+
+INSERT INTO Avions VALUES(240,'BOEING 737',300,'PARIS');
+
+INSERT INTO Avions VALUES(256,'BOEING 747',220,'PARIS');
+
+INSERT INTO Avions VALUES(722,'BOEING 737',350,'TOULON');
+
+INSERT INTO Avions VALUES(140,'BOEING 727',150,'STRASBOURG');
+
+INSERT INTO Avions VALUES(401,'BOEING 727',150,'DIJON');
+
+INSERT INTO Avions VALUES(820,'BOEING 737',350,'AJACCIO');
+
+INSERT INTO Avions VALUES(840,'BOEING 727',150,'MONTPELLIER');
+
+INSERT INTO Avions VALUES(205,'BOEING 747',350,'METZ');
+
+INSERT INTO Avions VALUES(640,'BOEING 727',150,'NANTES');
+
+INSERT INTO Avions VALUES(207,'BOEING 737',350,'NIMES');
+
+INSERT INTO Avions VALUES(202,'FALCON 900',30,'NICE');
+
+INSERT INTO Avions VALUES(320,'FALCON 900',NULL,'AVIGNON');
+
+INSERT INTO Avions VALUES(210,'DC10',200,'NANTES');
+
+INSERT INTO Avions VALUES(440,'CONCORDE',100,'MARSEILLE');
+
+INSERT INTO Avions VALUES(614,'DC20',255,'BEYROUTH');
+
+INSERT INTO Avions VALUES(615,'CARAVELLE',80,'ALGER');
+
+INSERT INTO Avions VALUES(660,'DC20',295,'ALGER');
+
+INSERT INTO Avions VALUES(220,'CONCORDE',100,'NEW YORK');
+
+INSERT INTO Avions VALUES(225,'TUPOLEV',150,'PEKIN');
+
+INSERT INTO Avions VALUES(325,'ANTONOV',500,'MARSEILLE');
+
+INSERT INTO Avions VALUES(122,'FALCON 900',40,'AVIGNON');
+
+INSERT INTO Avions VALUES(620,'ANTONOV',580,'MOSCOU');
+
+INSERT INTO Avions VALUES(801,'CONCORDE',NULL,'ROME');
+
+INSERT INTO Avions VALUES(811,'CARAVELLE',380,'NAPLES');
+
+INSERT INTO Avions VALUES(311,'DC10',265,'ANKARA');
+
+INSERT INTO Avions VALUES(411,'TUPOLEV',130,'ISTANBUL');
+
+INSERT INTO Avions VALUES(511,'AIRBUS A320',280,'TOULOUSE');
+
+INSERT INTO Avions VALUES(525,'AIRBUS A320',270,'PARIS');
+
+INSERT INTO Avions VALUES(535,'AIRBUS A330',370,'MARSEILLE');
+
+INSERT INTO Avions VALUES(415,'AIRBUS A330',350,'NICE');
+
+INSERT INTO Avions VALUES(560,'AIRBUS A320',250,'NICE');
+
+INSERT INTO Avions VALUES(715,'AIRBUS A310',150,'AJACCIO');
+
+INSERT INTO Avions VALUES(915,'AIRBUS A340',350,'NICE');
+
+INSERT INTO Avions VALUES(315,'AIRBUS A340',350,'MARSEILLE');
+
+INSERT INTO Avions VALUES(101,'BOEING 707',350,'BEYROUTH');
+
+
+REM   Chargement de la table 
+REM          VOLS (NumVol,VilleD,VilleA,DateD,DateA,NumPil,NumAv,CoutVol)
+REM  ET
+REM   Chargement de la table DEFCLASSES (NumVol,Classe,CoeffPlace,CoeffPrix)
+REM  _____________________________________________________
+
+execute change_date('01/09/2018')
+
+variable mois char(8)
+variable nbjour char(2)
+begin 
+    :mois := '-12-2018'; 
+    :nbjour := to_char(last_day(to_date('01'||:mois,'dd-mm-yyyy')),'dd');
+end;
+/
+
+
+begin
+   for j in 1..to_number(:nbjour)-10 loop
+INSERT INTO Vols VALUES('V'||to_char(100+j),'MARSEILLE','AMSTERDAM',
+to_date(j||:mois||' 08:10', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 09:10', 'dd-mm-yyyy  HH24:MI') ,5050,560,950);
+
+INSERT INTO DefClasses VALUES('V'||to_char(100+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(100+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(100+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+INSERT INTO Vols VALUES('V131','PARIS','BEYROUTH',NULL,NULL,4010,122,5200);
+INSERT INTO DefClasses VALUES('V131','ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V131','TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V131','BUSINESS',0.20,1.8);
+
+begin
+   for j in 1..17 loop
+INSERT INTO Vols VALUES('V'||to_char(140+j),'AMSTERDAM','MARSEILLE',
+to_date(j||:mois||' 23:20', 'dd-mm-yyyy  HH24:MI'), 
+to_date(to_char(j+1)||:mois||' 01:10', 'dd-mm-yyyy  HH24:MI') ,5050,101,950);
+
+INSERT INTO DefClasses VALUES('V'||to_char(140+j),'ECONOMIQUE',0.40,1);
+INSERT INTO DefClasses VALUES('V'||to_char(140+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(140+j),'BUSINESS',0.30,1.8);
+   end loop;
+end;
+/
+
+
+begin
+   for j in 10..to_number(:nbjour) loop
+INSERT INTO Vols VALUES('V'||to_char(170+j),'MARSEILLE','AMSTERDAM',
+to_date(j||:mois||' 10:10', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 11:10', 'dd-mm-yyyy  HH24:MI') ,5050,915,950);
+
+INSERT INTO DefClasses VALUES('V'||to_char(170+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(170+j),'TOURISTE',0.50,NULL);
+   end loop;
+end;
+/
+
+INSERT INTO Vols VALUES('V210','PARIS','MOSCOU',NULL,NULL,2020,511,4900);
+INSERT INTO DefClasses VALUES('V210','ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V210','TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V210','BUSINESS',0.20,1.8);
+
+begin
+   for j in 1..14 loop
+INSERT INTO Vols VALUES('V'||to_char(210+j),'PARIS','PEKIN',
+to_date(to_char(2*j - 1)||:mois||' 17:00', 'dd-mm-yyyy  HH24:MI'), 
+to_date(to_char(2*j)||:mois||' 05:07', 'dd-mm-yyyy  HH24:MI'), 5070,525,3900);
+
+INSERT INTO DefClasses VALUES('V'||to_char(210+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(210+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(210+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+INSERT INTO Vols VALUES('V240','MARSEILLE','PARIS',NULL,NULL,5050,315,850);
+INSERT INTO DefClasses VALUES('V240','ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V240','TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V240','BUSINESS',0.20,1.8);
+
+begin
+   for j in 15..15 loop
+INSERT INTO Vols VALUES('V'||to_char(250+j),'PARIS','MARSEILLE',
+to_date(j||:mois||' 08:10', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 09:10', 'dd-mm-yyyy  HH24:MI') ,4000,715,850);
+
+INSERT INTO DefClasses VALUES('V'||to_char(250+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(250+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(250+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+begin
+   for j in 1..to_number(:nbjour) loop
+INSERT INTO Vols VALUES('V'||to_char(340+j),'MARSEILLE','PARIS',
+to_date(j||:mois||' 08:10', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 09:10', 'dd-mm-yyyy  HH24:MI'), NULL,415,850);
+
+INSERT INTO DefClasses VALUES('V'||to_char(340+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(340+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(340+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+
+begin
+   for j in 20..20 loop
+INSERT INTO Vols VALUES('V'||to_char(400+j),'NANTES','PARIS',
+to_date(j||:mois||' 08:00', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 09:10', 'dd-mm-yyyy  HH24:MI'), 3321,140,250);
+
+INSERT INTO DefClasses VALUES('V'||to_char(400+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(400+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(400+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+INSERT INTO Vols 
+VALUES('V431','MARSEILLE','ISTANBUL',NULL,NULL,5050,535,1000);
+INSERT INTO DefClasses VALUES('V431','ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V431','TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V431','BUSINESS',0.20,1.8);
+
+INSERT INTO Vols VALUES('V490','PARIS','NEW YORK',NULL,NULL,4030,269,2560);
+INSERT INTO DefClasses VALUES('V490','ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V490','TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V490','BUSINESS',0.20,1.8);
+
+begin
+   for j in 1..to_number(:nbjour) loop
+INSERT INTO Vols VALUES('V'||to_char(500+j),'MARSEILLE','NEW YORK',
+to_date(j||:mois||' 08:30', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 10:40', 'dd-mm-yyyy  HH24:MI') ,5060,240,2500);
+
+INSERT INTO DefClasses VALUES('V'||to_char(500+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(500+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(500+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+INSERT INTO Vols VALUES('V590','NICE','ALGER',NULL,NULL,4040,320,2250);
+INSERT INTO DefClasses VALUES('V590','ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V590','TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V590','BUSINESS',0.20,1.8);
+
+begin
+   for j in 1..to_number(:nbjour) loop
+INSERT INTO Vols VALUES('V'||to_char(600+j),'AJACCIO','MARSEILLE',
+to_date(j||:mois||' 18:00', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 19:40', 'dd-mm-yyyy  HH24:MI'),3687,840,3950);
+
+INSERT INTO DefClasses VALUES('V'||to_char(600+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(600+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(600+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+begin
+   for j in 1..to_number(:nbjour) loop
+INSERT INTO Vols VALUES('V'||to_char(640+j),'AJACCIO','MARSEILLE',
+to_date(j||:mois||' 18:00', 'dd-mm-yyyy  HH24:MI'),
+to_date(j||:mois||' 19:40', 'dd-mm-yyyy  HH24:MI'),3321,NULL,3950);
+
+INSERT INTO DefClasses VALUES('V'||to_char(640+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(640+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(640+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+begin
+   for j in 1..14 loop
+INSERT INTO Vols VALUES('V'||to_char(680+j),'MARSEILLE','PEKIN', 
+to_date(to_char(2*j - 1)||:mois||' 18:00', 'dd-mm-yyyy  HH24:MI'), 
+to_date(to_char(2*j)||:mois||' 06:15', 'dd-mm-yyyy  HH24:MI'),4050,440,5400);
+
+INSERT INTO DefClasses VALUES('V'||to_char(680+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(680+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(680+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+INSERT INTO Vols VALUES('V720','BEYROUTH','PARIS',NULL,NULL,4080,811,1950);
+INSERT INTO DefClasses VALUES('V720','ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V720','TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V720','BUSINESS',0.20,1.8);
+
+begin
+   for j in 17..21 loop
+INSERT INTO Vols VALUES('V'||to_char(770+j),'METZ','MARSEILLE',
+to_date(j||:mois||' 05:00', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 06:15', 'dd-mm-yyyy  HH24:MI'),4060,720,1400);
+
+INSERT INTO DefClasses VALUES('V'||to_char(770+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(770+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(770+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+begin
+   for j in 4..9 loop
+INSERT INTO Vols VALUES('V'||to_char(800+j),'NICE','PARIS', 
+to_date(j||:mois||' 05:00', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 06:15', 'dd-mm-yyyy  HH24:MI'),4020,240,1200);
+
+INSERT INTO DefClasses VALUES('V'||to_char(800+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(800+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(800+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+begin
+   for j in 12..20 loop
+INSERT INTO Vols VALUES('V'||to_char(870+j),'STRASBOURG','MARSEILLE', 
+to_date(j||:mois||' 07:00', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 08:15', 'dd-mm-yyyy  HH24:MI'),4060,240,1650);
+
+INSERT INTO DefClasses VALUES('V'||to_char(870+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(870+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(870+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+begin
+   for j in 1..to_number(:nbjour) loop
+INSERT INTO Vols VALUES('V'||to_char(900+j),'PARIS','NICE', 
+to_date(j||:mois||' 22:00', 'dd-mm-yyyy  HH24:MI'), 
+to_date(j||:mois||' 23:15', 'dd-mm-yyyy  HH24:MI'),4020,240,1200);
+
+INSERT INTO DefClasses VALUES('V'||to_char(900+j),'ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V'||to_char(900+j),'TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V'||to_char(900+j),'BUSINESS',0.20,1.8);
+   end loop;
+end;
+/
+
+INSERT INTO Vols VALUES('V999','ALGER','MARSEILLE',NULL,NULL,4090,660,1850);
+INSERT INTO DefClasses VALUES('V999','ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V999','TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V999','BUSINESS',0.20,1.8);
+
+INSERT INTO Vols VALUES('V998','MOSCOU','PARIS',
+to_date(:nbjour||:mois||' 23:40','dd-mm-yyyy  HH24:MI'), 
+add_months(to_date('01'||:mois||' 02:00','dd-mm-yyyy HH24:MI'),1),
+5070,411,3000);
+INSERT INTO DefClasses VALUES('V998','ECONOMIQUE',0.50,1);
+INSERT INTO DefClasses VALUES('V998','TOURISTE',0.30,NULL);
+INSERT INTO DefClasses VALUES('V998','BUSINESS',0.20,1.8);
+
+
+REM   Chargement de la table CLIENTS (NumCl,NomCl,NumRueCl,NomRueCl,CodePosteCl,VilleCl)
+REM  ______________________________________________________________________________
+
+INSERT INTO Clients VALUES(1001,'BECQUEREL',24, 'RUE DE FABRE', 13015, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1002,'CURIE',1, 'RUE DE ROME', 87031, 'LIMOGES');
+
+INSERT INTO Clients VALUES(1003,'LIPPMANN',10, 'PLACE PIE', 44076, 'NANTES');
+
+INSERT INTO Clients VALUES(1004,'DEBROGLIE',50, 'RUE DE MONACO', 34000, 
+'TOULOUSE');
+
+INSERT INTO Clients VALUES(1005,'MOISSAN',5, 'PLACE CASTELLANE', 67000, 
+'STRASBOURG');
+
+INSERT INTO Clients VALUES(1006,'GRIGNARD',20, 'RUE LA REPUBLIQUE', 75001, 
+'PARIS');
+
+INSERT INTO Clients VALUES(1007,'SABATIER',5, 'RUE PARADIS', 06000, 'NICE');
+
+INSERT INTO Clients VALUES(1008,'JOLIOT',8, 'PLACE L.PAYE', 13100, 'AIX');
+
+INSERT INTO Clients VALUES(1009,'LAVERAN',3, 'PLACE L.PAYE', 13100, 'AIX');
+
+INSERT INTO Clients VALUES(1010,'CARREL',12, 'RUE DE FABRE', 75015, 'PARIS');
+
+INSERT INTO Clients VALUES(1011,'RICHET',1, 'RUE DE ROME', 13006, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1012,'NICOLLE',10, 'PLACE PIE', 84000, 'AVIGNON');
+
+INSERT INTO Clients VALUES(1013,'SULLY',15, 'RUE DE MONACO', 34000, 
+'TOULOUSE');
+
+INSERT INTO Clients VALUES(1014,'MITRAL',5, 'PLACE CASTELLANE', 13006, 
+'MARSEILLE');
+ 
+INSERT INTO Clients VALUES(1015,'ROLLAND',2, 'RUE LA REPUBLIQUE', 75001, 
+'PARIS');
+
+INSERT INTO Clients VALUES(1016,'BERGSON',25, 'RUE PARADIS', 06000, 'NICE');
+
+INSERT INTO Clients VALUES(1017,'MARTIN',3, 'PLACE L.PAYE', 13100, 'AIX');
+
+INSERT INTO Clients VALUES(1018,'MAURIAC',13, 'PLACE L.PAYE', 13100, 'AIX');
+
+INSERT INTO Clients VALUES(1019,'CAMUS',13, 'PLACE L.PAYE', 13100, 'AIX');
+
+INSERT INTO Clients VALUES(1020,'GIDE',4, 'RUE NAVIER', 51080, 'REIMS');
+
+INSERT INTO Clients VALUES(1021,'PERSE',14, 'RUE NAVIER', 51080, 'REIMS');
+
+INSERT INTO Clients VALUES(1022,'PASSY',40, 'RUE NAVIER', 51080, 'REIMS');
+
+INSERT INTO Clients VALUES(1023,'RENAULT',20, 'RUE DES ECOLES', 75009, 
+'PARIS');
+
+INSERT INTO Clients VALUES(1024,'BOURGEOIS',5, 'ROND POINT DU PRADO', 13008, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1025,'BRIAND',15, 'ROND POINT DU PRADO', 13008, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1026,'DUNANT',25, 'ROND POINT DU PRADO', 13008, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1027,'LORENTZ',35, 'ROND POINT DU PRADO', 13008, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1028,'LENARD',45, 'ROND POINT DU PRADO', 13008, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1029,'PLANCK',55, 'ROND POINT DU PRADO', 13008, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1030,'EINSTEIN',33, 'RUE ST LOUIS', 13015, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1031,'BOHR',12, 'RUE ST JOSEPH', 13014, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1032,'PERRIN',42, 'RUE ST PIERRE', 13005, 
+'MARSEILLE');
+
+INSERT INTO Clients VALUES(1033,'DIRAC',3, 'RUE ST LOUIS', 34000, 'TOULOUSE');
+
+INSERT INTO Clients VALUES(1034,'THOMSON',1, 'RUE ST JOSEPH', 34000, 
+'TOULOUSE');
+
+INSERT INTO Clients VALUES(1035,'BOSCH',null, null, null, null);
+
+
+
+REM   Chargement de la table RESERVATIONS (NumCl,NumVol,Classe,NbPlaces)
+REM  ________________________________________________
+
+
+INSERT INTO Reservations VALUES(1001,'V690','BUSINESS',3);
+
+INSERT INTO Reservations VALUES(1031,'V101','BUSINESS',2);
+
+INSERT INTO Reservations VALUES(1002,'V999','BUSINESS',1);
+
+INSERT INTO Reservations VALUES(1004,'V999','BUSINESS',2);
+
+INSERT INTO Reservations VALUES(1006,'V790','BUSINESS',1);
+
+INSERT INTO Reservations VALUES(1008,'V790','BUSINESS',1);
+
+INSERT INTO Reservations VALUES(1009,'V901','BUSINESS',5);
+
+INSERT INTO Reservations VALUES(1011,'V601','BUSINESS',1);
+ 
+INSERT INTO Reservations VALUES(1013,'V601','BUSINESS',1);
+
+INSERT INTO Reservations VALUES(1020,'V601','BUSINESS',1);
+
+INSERT INTO Reservations VALUES(1017,'V890','BUSINESS',2);
+
+INSERT INTO Reservations VALUES(1020,'V150','BUSINESS',1);
+
+INSERT INTO Reservations VALUES(1022,'V601','BUSINESS',3);
+
+INSERT INTO Reservations VALUES(1022,'V240','BUSINESS',3);
+
+INSERT INTO Reservations VALUES(1027,'V101','BUSINESS',2);
+
+INSERT INTO Reservations VALUES(1027,'V890','BUSINESS',5);
+
+INSERT INTO Reservations VALUES(1027,'V240','BUSINESS',5);
+
+INSERT INTO Reservations VALUES(1027,'V601','BUSINESS',1);
+
+INSERT INTO Reservations VALUES(1027,'V150','BUSINESS',1);
+
+INSERT INTO Reservations VALUES(1001,'V141','BUSINESS',3);
+
+REM impossible car la capacite de l'avion n'est pas definie
+INSERT INTO Reservations VALUES(1029,'V590','BUSINESS',1);
+
+INSERT INTO Reservations VALUES(1007,'V690','BUSINESS',2);
+
+INSERT INTO Reservations VALUES(1008,'V690','BUSINESS',2);
+
+INSERT INTO Reservations VALUES(1031,'V690','BUSINESS',2);
+
+INSERT INTO Reservations VALUES(1031,'V790','BUSINESS',2);
+
+INSERT INTO Reservations VALUES(1001,'V790','TOURISTE',1);
+
+INSERT INTO Reservations VALUES(1001,'V150','TOURISTE',1);
+
+INSERT INTO Reservations VALUES(1029,'V720','TOURISTE',1);
+
+INSERT INTO Reservations VALUES(1006,'V720','TOURISTE',1);
+
+INSERT INTO Reservations VALUES(1035,'V601','TOURISTE',1);
+
+INSERT INTO Reservations VALUES(1035,'V141','TOURISTE',4);
+
+INSERT INTO Reservations VALUES(1031,'V101','TOURISTE',5);
+
+INSERT INTO Reservations VALUES(1033,'V101','TOURISTE',7);
+
+INSERT INTO Reservations VALUES(1028,'V101','TOURISTE',6);
+
+INSERT INTO Reservations VALUES(1021,'V101','TOURISTE',6);
+
+INSERT INTO Reservations VALUES(1002,'V101','TOURISTE',5);
+
+INSERT INTO Reservations VALUES(1008,'V890','TOURISTE',4);
+
+INSERT INTO Reservations VALUES(1008,'V141','TOURISTE',2);
+
+INSERT INTO Reservations VALUES(1009,'V890','TOURISTE',1);
+
+INSERT INTO Reservations VALUES(1022,'V890','TOURISTE',2);
+
+INSERT INTO Reservations VALUES(1017,'V890','TOURISTE',2);
+
+INSERT INTO Reservations VALUES(1018,'V720','TOURISTE',3);
+
+INSERT INTO Reservations VALUES(1001,'V601','ECONOMIQUE',6);
+
+INSERT INTO Reservations VALUES(1029,'V101','ECONOMIQUE',7);
+
+INSERT INTO Reservations VALUES(1029,'V150','ECONOMIQUE',7);
+
+INSERT INTO Reservations VALUES(1025,'V890','ECONOMIQUE',4);
+
+INSERT INTO Reservations VALUES(1005,'V890','ECONOMIQUE',6);
+
+INSERT INTO Reservations VALUES(1015,'V101','ECONOMIQUE',1);
+
+INSERT INTO Reservations VALUES(1009,'V790','ECONOMIQUE',2);
+
+INSERT INTO Reservations VALUES(1017,'V890','ECONOMIQUE',2);
+
+INSERT INTO Reservations VALUES(1018,'V790','ECONOMIQUE',2);
+
+INSERT INTO Reservations VALUES(1017,'V720','ECONOMIQUE',4);
+
+INSERT INTO Reservations VALUES(1005,'V601','ECONOMIQUE',5);
+
+INSERT INTO Reservations VALUES(1011,'V141','ECONOMIQUE',8);
+
+INSERT INTO Reservations VALUES(1035,'V101','ECONOMIQUE',5);
+
+INSERT INTO Reservations VALUES(1006,'V101','ECONOMIQUE',4);
+
+INSERT INTO Reservations VALUES(1006,'V601','ECONOMIQUE',3);
+
+INSERT INTO Reservations VALUES(1004,'V901','ECONOMIQUE',2);
+
+INSERT INTO Reservations VALUES(1002,'V901','ECONOMIQUE',5);
